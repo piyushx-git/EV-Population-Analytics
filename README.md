@@ -1,66 +1,138 @@
-# EV Population Analytics | Washington EV Registration Activity
+# EV Population Analytics
 
-An end-to-end data analytics project exploring Electric Vehicle (EV) title and registration activity in Washington State using Python, SQL, SQLite, and Power BI.
+An end-to-end data analytics project exploring Electric Vehicle (EV) population and registration activity in Washington State. This project uses Python, SQLite, SQL, and Power BI to clean, analyze, and visualize EV data, uncovering insights into manufacturers, vehicle types, geographic distribution, and trends over time.
 
 ## Project Overview
 
-This project analyzes Washington's Electric Vehicle Title and Registration Activity dataset to understand EV adoption patterns, manufacturer distribution, vehicle technology preferences, geographic distribution, and registration activity.
+The project analyzes Washington State's Electric Vehicle Title and Registration Activity dataset to understand patterns in EV-related transactions.
 
-The project combines data inspection, cleaning, validation, SQL-based analysis, and interactive Power BI visualization to turn a large dataset into meaningful analytical insights.
+The analysis focuses on:
+- Battery Electric Vehicles (BEVs) and Plug-in Hybrid Electric Vehicles (PHEVs).
+- Manufacturer-wise transaction activity.
+- Geographic distribution across counties and cities.
+- Year-wise transaction trends.
+- Electric range and vehicle model-year analysis.
 
-## Business Objectives
+## Dataset
 
-- Analyze EV registration activity over time.
-- Understand the distribution of Battery Electric Vehicles (BEVs) and Plug-in Hybrid Electric Vehicles (PHEVs).
-- Identify leading EV manufacturers.
-- Explore vehicle model distribution.
-- Examine geographical patterns across Washington State.
-- Analyze electric vehicle range.
-- Understand EV title and registration transaction activity.
+**Source:** Washington State EV Title and Registration Activity dataset.
 
-## Dataset Information
+| Dataset Detail | Value |
+|---|---:|
+| Original Records | 1,964,093 |
+| Records After Cleaning | 1,964,013 |
+| Duplicate Records Removed | 80 |
+| Dataset Columns | 33 |
+| Unique Vehicle IDs | Approximately 407,930 |
+| Manufacturers | 54 |
 
-**Dataset:** Washington EV Title and Registration Activity
+The dataset contains vehicle title and registration activity records. A single vehicle may appear multiple times because of different registration or title transactions.
 
-The original dataset contains:
-
-| Metric                  |     Value |
-| ----------------------- | --------: |
-| Original records        | 1,964,093 |
-| Total columns           |        33 |
-| Unique vehicle IDs      |   407,930 |
-| Exact duplicate records |        80 |
-| Cleaned records         | 1,964,013 |
-
-### Data Cleaning
-
-Data inspection, cleaning, and validation were performed using Python and Pandas.
-
-Key cleaning decisions:
-
-- Inspected the dataset structure, columns, and data types.
-- Identified 80 exact duplicate records.
-- Removed only the 80 exact duplicate records.
-- Retained repeated vehicle IDs because multiple title and registration records can exist for the same vehicle.
-- Retained zero electric-range values rather than treating them as duplicates or automatically removing them.
-
-The cleaned dataset contains **1,964,013 records**.
+**Important:** Transaction records should not be interpreted as EV sales or the exact number of registered EVs. The analysis measures recorded title and registration activity.
 
 ## Tools & Technologies
 
-| Tool     | Purpose                                   |
-| -------- | ----------------------------------------- |
-| Python   | Data inspection, cleaning, and validation |
-| Pandas   | Data manipulation                         |
-| SQL      | Data analysis and querying                |
-| SQLite   | Database management                       |
-| Power BI | Interactive dashboards and visualization  |
-|          |                                           |
+- **Python:** Data cleaning, inspection, and validation.
+- **Pandas:** Data manipulation and preprocessing.
+- **SQLite:** Database storage and querying.
+- **SQL:** Data analysis and extraction.
+- **Power BI:** Interactive dashboards and visual analytics.
+- **Git & GitHub:** Version control and project publishing.
+
+## Data Preparation
+
+The dataset was inspected, cleaned, and validated before analysis.
+
+Key preparation steps:
+1. Inspected the original dataset and its structure.
+2. Identified and removed 80 duplicate records.
+3. Prepared the cleaned dataset for analysis.
+4. Stored the cleaned data in an SQLite database.
+5. Performed analytical queries using SQL.
+6. Used the processed data to build interactive Power BI dashboards.
+
+## Power BI Dashboard
+
+The report contains four interactive dashboard pages.
+
+### 1. EV Overview
+
+Provides a high-level overview of EV transaction activity.
+
+- Total Transaction Records
+- Unique Vehicles
+- Total Manufacturers
+- Average Electric Range
+- EV Type Distribution
+- Year-wise Transaction Trends
+- Top Manufacturers
+- Top Counties
+- Geographic Distribution
+- Top EV Models
+
+![EV Overview](dashboard-previews/ev%20overview.jpg)
+
+### 2. Manufacturer Analysis
+
+Examines transaction activity across EV manufacturers.
+
+- Top 10 Manufacturers by Transaction Records
+- Manufacturer Transaction Trends Over Time
+- Average Electric Range by Manufacturer
+- BEV vs PHEV Distribution by Manufacturer
+- Manufacturer Transaction Share
+
+![Manufacturer Analysis](dashboard-previews/manufacturer%20analysis.jpg)
+
+### 3. Geographic Analysis
+
+Explores the geographic distribution of EV transaction activity across Washington State.
+
+- Total Counties
+- BEV and PHEV Distribution
+- EV Transaction Records by County
+- Top 10 Counties by Transaction Records
+- BEV vs PHEV by County
+- Top 10 Cities by Transaction Records
+- County-wise Transaction Share
+
+![Geographic Analysis](dashboard-previews/geographic%20analysis.jpg)
+
+### 4. EV Trends & Growth
+
+Analyzes historical EV transaction activity and year-over-year changes.
+
+- Year-wise Transaction Trends
+- Year-over-Year Transaction Growth
+- BEV vs PHEV Transaction Trends
+- Top 5 Manufacturers' Transaction Trends
+- Top 10 Vehicle Model Years by Transaction Records
+
+![EV Trends & Growth](dashboard-previews/ev%20trends.jpg)
+
+## SQL Analysis
+
+SQL was used to explore the dataset and answer analytical questions related to:
+
+- EV transaction activity by year.
+- BEV and PHEV distribution.
+- Top manufacturers and vehicle models.
+- County-wise and city-wise transaction activity.
+- Average electric range.
+- Manufacturer performance and trends.
+
+The SQL analysis contains 22 queries.
 
 ## Project Structure
 
 ```text
 EV-Population-Analytics/
+│
+├── dashboard-previews/
+│   ├── ev overview.jpg
+│   ├── ev trends.jpg
+│   ├── geographic analysis.jpg
+│   └── manufacturer analysis.jpg
 │
 ├── data/
 │   ├── ev_population.csv
@@ -73,119 +145,37 @@ EV-Population-Analytics/
 │   └── ev dashboard.pbix
 │
 ├── python/
-│   ├── inspect_data.py
 │   ├── clean_data.py
+│   ├── inspect_data.py
 │   └── validate_records.py
+│
+├── results/
 │
 ├── sql/
 │   └── ev_analysis_queries.sql
 │
-├── README.md
-└── .gitignore
+├── ev dashboard.pdf
+├── .gitignore
+└── README.md
 ```
 
-*Note: Large CSV datasets and the SQLite database are maintained locally and excluded from GitHub because of their file sizes. The Power BI dashboard and analytical code are included in the repository.*
+## Key Takeaways
 
-## Python Analysis
+- The dataset contains substantially more BEV transaction records than PHEV transaction records.
+- Tesla, Nissan, Chevrolet, Ford, and BMW are among the leading manufacturers by transaction records in the analysis.
+- EV transaction activity varies across counties and cities.
+- Year-wise transaction activity provides insight into changes in recorded registration and title activity over time.
 
-Three Python scripts were developed:
+These findings describe the available dataset and should not be interpreted as direct EV sales figures or total registered vehicle counts.
 
-**1. inspect_data.py**
+## Project Files
 
-- Inspects the dataset.
-- Examines columns and data types.
-- Helps understand the structure of the original data.
-
-**2. clean_data.py**
-
-- Identifies exact duplicate records.
-- Removes duplicate records.
-- Exports the cleaned dataset.
-
-**3. validate_records.py**
-
-- Validates the cleaned dataset.
-- Checks record counts and data quality.
-- Helps verify the cleaning process.
-
-## SQL Analysis
-
-SQL and SQLite were used to perform structured analysis on the cleaned EV registration dataset.
-
-The analysis covers:
-
-- EV registration activity.
-- Manufacturer-wise distribution.
-- BEV and PHEV distribution.
-- Vehicle model analysis.
-- Geographic distribution.
-- Electric range analysis.
-- Title and registration transaction activity.
-
-SQL queries are available in:
-
-`sql/ev_analysis_queries.sql`
-
-## Power BI Dashboard
-
-The interactive Power BI dashboard presents the EV registration analysis through visualizations and analytical summaries.
-
-**Dashboard file:** `power bi/ev dashboard.pbix`
-
-The dashboard focuses on:
-
-- EV registration trends.
-- Manufacturer distribution.
-- BEV and PHEV comparisons.
-- Vehicle model analysis.
-- Geographic distribution.
-- Electric range analysis.
-- Registration and title transaction activity.
-
-The dashboard is included in this repository so that viewers can download and explore the `.pbix` file using Power BI Desktop.
-
-## Key Data Observations
-
-- The original dataset contains nearly 2 million title and registration records.
-- Tesla accounts for 783,656 records in the original dataset.
-- Battery Electric Vehicles account for 1,519,482 records in the original dataset.
-- Cleaning removed 80 exact duplicate records while preserving other valid records.
-
-**Important analytical distinction:** Title and registration transaction activity represents recorded vehicle title and registration activity. It should not automatically be interpreted as new vehicle sales.
-
-## How to Use This Project
-
-1. Clone or download this repository.
-2. Install Python and the required libraries.
-3. Obtain the original dataset, `Washington EV Title and Registration Activity`.
-4. Place the original CSV inside the `data/` directory.
-5. Run the Python inspection, cleaning, and validation scripts.
-6. Import the cleaned dataset into SQLite.
-7. Execute the SQL queries from the `sql/` directory.
-8. Open the Power BI dashboard using Power BI Desktop and configure the data source if necessary.
-
-### Python Requirements
-
-```bash
-pip install pandas
-```
-
-## Project Outcomes
-
-This project demonstrates practical experience in:
-
-- Working with large real-world datasets.
-- Data inspection and preprocessing.
-- Data quality validation.
-- SQL querying and analytical problem-solving.
-- SQLite database management.
-- Business intelligence and dashboard development.
-- Communicating data-driven insights.
+- **Power BI Report:** `power bi/ev dashboard.pbix`
+- **Dashboard PDF:** `ev dashboard.pdf`
+- **Cleaned Dataset:** `data/ev_population_cleaned.csv`
+- **SQLite Database:** `database/ev_analysis.db`
+- **SQL Queries:** `sql/ev_analysis_queries.sql`
 
 ## Author
 
-**Piyush Pawar**
-
-Computer Engineering Student | Aspiring Data Analyst
-
-**Technologies:** Python | SQL | SQLite | Power BI | Excel | GitHub
+Piysh Pawar | Aspiring Data Analyst
